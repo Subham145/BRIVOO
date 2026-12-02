@@ -262,7 +262,7 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({ orders, onRefresh, onN
                         {o.items?.slice(0, 2).map((item, idx) => (
                           <div key={idx} className="relative group">
                             <img
-                              src={item.image || '/images/brivoo_logo.png'}
+                              src={item.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg'}
                               alt={item.title}
                               className="w-8 h-8 rounded-md object-cover border border-[#E6DFC5]"
                               title={`${item.title} (${item.selectedSize}, ${item.selectedColor})`}

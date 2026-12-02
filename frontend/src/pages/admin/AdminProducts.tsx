@@ -64,8 +64,8 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
   const [originalPrice, setOriginalPrice] = useState('2499');
   const [tag, setTag] = useState('NEW');
   const [stock, setStock] = useState('25');
-  const [image, setImage] = useState('/images/brivoo_logo.png');
-  const [images, setImages] = useState<string[]>(['/images/brivoo_logo.png']);
+  const [image, setImage] = useState('https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg');
+  const [images, setImages] = useState<string[]>(['https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg']);
   const [newImageUrl, setNewImageUrl] = useState('');
   const [description, setDescription] = useState('');
   const [specs, setSpecs] = useState('');
@@ -104,7 +104,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
     setOriginalPrice('1999');
     setTag('NEW');
     setStock('25');
-    const defaultCover = '/images/brivoo_logo.png';
+    const defaultCover = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
     setImage(defaultCover);
     setImages([defaultCover]);
     setNewImageUrl('');
@@ -129,9 +129,9 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
     setStock(p.stock.toString());
     const initialImages = Array.isArray(p.images) && p.images.length > 0
       ? p.images.filter(Boolean)
-      : (p.image ? [p.image] : ['/images/brivoo_logo.png']);
+      : (p.image ? [p.image] : ['https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg']);
     setImages(initialImages);
-    setImage(p.image || initialImages[0] || '/images/brivoo_logo.png');
+    setImage(p.image || initialImages[0] || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg');
     setNewImageUrl('');
     setImageUploadMessage('');
     setDescription(p.description);
@@ -195,7 +195,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
       if (uploadedUrls.length > 0) {
         setImages(current => {
           const next = [...current, ...uploadedUrls];
-          if (!image || image === '/images/brivoo_logo.png') {
+          if (!image || image === 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg') {
             setImage(next[0]);
           }
           return next;
@@ -259,7 +259,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
     if (!title || !price || !selectedCatName) return;
     setSaving(true);
 
-    const primaryImg = images[0] || image || '/images/brivoo_logo.png';
+    const primaryImg = images[0] || image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
 
     const payload = {
       title,
@@ -360,7 +360,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
       const originalPrice = Number(row['originalprice'] || row['compareprice']) || (price ? price + 500 : 1999);
       const stock = row['stock'] !== undefined && row['stock'] !== '' ? Number(row['stock']) : 25;
       const tag = row['tag'] || 'NEW';
-      const image = row['image'] || row['imageurl'] || '/images/linen_resort_shirt.png';
+      const image = row['image'] || row['imageurl'] || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212738/brivoo/assets/linen_resort_shirt.jpg';
       const description = row['description'] || 'Handcrafted luxury apparel cut from fine breathable fabrics.';
       const specs = row['specs'] || row['specifications'] || '100% Premium European Flax Linen. Machine wash cold.';
 
@@ -425,7 +425,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
         originalPrice: 3499,
         stock: 25,
         tag: 'NEW',
-        image: '/images/tryon_vest_man.jpg',
+        image: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212726/brivoo/assets/tryon_vest_man.jpg',
         sizes: ['38', '40', '42', '44'],
         colors: [{ name: 'Charcoal', hex: '#2B2B2B' }, { name: 'Ivory', hex: '#F5F2EB' }],
         description: 'Handcrafted European flax linen waistcoat with bespoke brass buttons.',
@@ -440,7 +440,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
         originalPrice: 4499,
         stock: 15,
         tag: 'EXCLUSIVE',
-        image: '/images/tryon_riviera_woman.jpg',
+        image: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212724/brivoo/assets/tryon_riviera_woman.jpg',
         sizes: ['XS', 'S', 'M', 'L'],
         colors: [{ name: 'Oatmeal', hex: '#D9D0C1' }, { name: 'Azure', hex: '#007AAA' }],
         description: 'Airy pure linen silhouette tailored for Mediterranean evenings.',
@@ -455,7 +455,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
         originalPrice: 3999,
         stock: 30,
         tag: 'BESTSELLER',
-        image: '/images/tryon_trouser_man.jpg',
+        image: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/tryon_trouser_man.jpg',
         sizes: ['30', '32', '34', '36'],
         colors: [{ name: 'Sand', hex: '#C2B280' }, { name: 'Navy', hex: '#0A192F' }],
         description: 'Structured pleated drape with internal waistband grip.',
@@ -470,7 +470,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
         originalPrice: 2599,
         stock: 40,
         tag: 'NEW',
-        image: '/images/linen_resort_shirt.png',
+        image: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212738/brivoo/assets/linen_resort_shirt.jpg',
         sizes: ['S', 'M', 'L', 'XL'],
         colors: [{ name: 'White', hex: '#FFFFFF' }, { name: 'Sage', hex: '#8A9A86' }],
         description: 'Breathable stone-washed flax with mother of pearl buttons.',
@@ -996,7 +996,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                               alt={`Product image ${idx + 1}`}
                               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                               onError={e => {
-                                (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                                (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                               }}
                             />
 
@@ -1504,11 +1504,11 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                               <td className="p-2.5 font-mono text-[10px] text-gray-400">{idx + 1}</td>
                               <td className="p-2.5">
                                 <img
-                                  src={p.image || '/images/brivoo_logo.png'}
+                                  src={p.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg'}
                                   alt={p.title || 'Product'}
                                   className="w-8 h-10 object-cover rounded bg-[#FAF7F2] border border-[#E6DFC5]"
                                   onError={(e) => {
-                                    (e.target as HTMLImageElement).src = '/images/brivoo_logo.png';
+                                    (e.target as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                                   }}
                                 />
                               </td>

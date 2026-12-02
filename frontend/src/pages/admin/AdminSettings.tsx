@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { SiteSettings, HeroSlide, ShiprocketStatus } from '../../types';
+import { SiteSettings, HeroSlide, ShiprocketStatus, OccasionCardConfig } from '../../types';
 import { api } from '../../services/api';
 import { 
   Save, 
@@ -30,34 +30,69 @@ import {
 interface AdminSettingsProps {
   settings: SiteSettings;
   onRefresh: () => void;
-  initialTab?: 'pricing' | 'slider' | 'store' | 'shiprocket';
+  initialTab?: 'pricing' | 'slider' | 'occasions' | 'store' | 'shiprocket';
 }
 
 const PRESET_IMAGES = [
   {
     name: 'Italian Villa Resort (Daylight)',
-    url: '/images/hero_slide_1.jpg',
+    url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg',
     tag: 'Summer Linen'
   },
   {
     name: 'Mediterranean Dusk Coastal Balcony',
-    url: '/images/hero_slide_2.jpg',
+    url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212744/brivoo/assets/hero_slide_2.jpg',
     tag: 'Evening Atelier'
   },
   {
     name: 'Architectural Poolside Terrace',
-    url: '/images/hero_slide_3.jpg',
+    url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212723/brivoo/assets/hero_slide_3.jpg',
     tag: 'Quiet Luxury'
   },
   {
     name: 'Minimalist Studio Monochrome',
-    url: '/images/hero.png',
+    url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg',
     tag: 'Core Essentials'
   }
 ];
 
+const DEFAULT_OCCASION_CARDS: OccasionCardConfig[] = [
+  {
+    id: 'occ-festive',
+    title: 'Festive Wear',
+    subtitle: 'Vibrant embroidery & celebratory silks',
+    tag: 'Diwali Special',
+    image: '',
+    query: 'Women’s Kurta Sets',
+  },
+  {
+    id: 'occ-daily',
+    title: 'Daily Wear',
+    subtitle: 'Breathable cottons & effortless style',
+    tag: 'All-Day Comfort',
+    image: '',
+    query: 'Women’s Tops',
+  },
+  {
+    id: 'occ-office',
+    title: 'Office Wear',
+    subtitle: 'Sophisticated solids & sleek silhouettes',
+    tag: 'Professional Chic',
+    image: '',
+    query: 'Co-Ord Sets',
+  },
+  {
+    id: 'occ-party',
+    title: 'Party Wear',
+    subtitle: 'Statement outfits & glamorous cuts',
+    tag: 'Evening Glow',
+    image: '',
+    query: 'Women’s Long Kurtas',
+  },
+];
+
 export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefresh, initialTab }) => {
-  const [activeTab, setActiveTab] = useState<'pricing' | 'slider' | 'store' | 'shiprocket'>(initialTab || 'slider');
+  const [activeTab, setActiveTab] = useState<'pricing' | 'slider' | 'occasions' | 'store' | 'shiprocket'>(initialTab || 'slider');
 
   // General settings
   const [announcement, setAnnouncement] = useState(settings?.announcement || 'FREE SHIPPING ON ALL ORDERS ABOVE ₹1999');
@@ -97,6 +132,15 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
   } | null>(null);
   const [heroImagePreview, setHeroImagePreview] = useState<string | null>(null);
 
+  // Shop by Occasion Cards settings
+  const [occasionCards, setOccasionCards] = useState<OccasionCardConfig[]>(
+    settings?.occasionCards && settings.occasionCards.length > 0
+      ? settings.occasionCards
+      : DEFAULT_OCCASION_CARDS
+  );
+  const [uploadingOccasionIdx, setUploadingOccasionIdx] = useState<number | null>(null);
+  const [occasionMsg, setOccasionMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -111,6 +155,9 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
     setPrepaidDiscountType(settings.prepaidDiscountType || 'fixed');
     setCodSurchargeEnabled(settings.codSurchargeEnabled === true);
     setCodSurcharge(String(settings.codSurcharge ?? 0));
+    if (settings.occasionCards && settings.occasionCards.length > 0) {
+      setOccasionCards(settings.occasionCards);
+    }
   }, [settings]);
 
   useEffect(() => {
@@ -121,7 +168,7 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
       setSlides([
         {
           id: 'slide-1',
-          image: '/images/hero_slide_1.jpg',
+          image: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg',
           badge: 'SPRING / SUMMER 2026 • ATELIER RESORT',
           titleLine1: 'TIMELESS STYLE.',
           titleHighlight: 'PREMIUM YOU.',
@@ -137,7 +184,7 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
         },
         {
           id: 'slide-2',
-          image: '/images/hero_slide_2.jpg',
+          image: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212744/brivoo/assets/hero_slide_2.jpg',
           badge: 'EVENING ATELIER • LIMITED EDITION',
           titleLine1: 'MEDITERRANEAN DUSK.',
           titleHighlight: 'QUIET LUXURY.',
@@ -261,7 +308,7 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
   const handleAddNewSlide = () => {
     const newSlide: HeroSlide = {
       id: 'slide-' + Date.now(),
-      image: '/images/hero_slide_3.jpg',
+      image: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212723/brivoo/assets/hero_slide_3.jpg',
       badge: 'NEW CAPSULE DROP • EDITION 2026',
       titleLine1: 'EFFORTLESS LUXURY.',
       titleHighlight: 'MODERN MINIMAL.',
@@ -290,6 +337,62 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
     setSelectedSlideIndex(Math.max(0, index - 1));
   };
 
+  const handleOccasionImageUpload = async (index: number, file?: File) => {
+    if (!file) return;
+    setOccasionMsg(null);
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setOccasionMsg({ type: 'error', text: 'Please upload a valid JPG, PNG, or WebP image.' });
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setOccasionMsg({ type: 'error', text: 'Image must be 10MB or smaller.' });
+      return;
+    }
+    setUploadingOccasionIdx(index);
+    try {
+      const imageData = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') resolve(reader.result);
+          else reject(new Error('Could not read selected image.'));
+        };
+        reader.onerror = () => reject(new Error('Could not read selected image.'));
+        reader.readAsDataURL(file);
+      });
+
+      const token = localStorage.getItem('brivoo_token');
+      if (!token) {
+        throw new Error('Please log in again. Admin session is missing.');
+      }
+
+      const response = await fetch('/api/products/upload-image', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ image: imageData }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.data?.url) {
+        throw new Error(result.message || 'Image upload failed.');
+      }
+
+      setOccasionCards((prev) =>
+        prev.map((card, i) => (i === index ? { ...card, image: result.data.url } : card))
+      );
+      setOccasionMsg({
+        type: 'success',
+        text: 'Image uploaded! Click "Save Shop by Occasion Live" to publish changes.',
+      });
+    } catch (err: any) {
+      setOccasionMsg({ type: 'error', text: err.message || 'Image upload failed.' });
+    } finally {
+      setUploadingOccasionIdx(null);
+    }
+  };
+
   const handleSaveAll = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     setSaving(true);
@@ -307,8 +410,9 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
         codSurcharge: Math.max(0, Number(codSurcharge) || 0),
         heroSlides: slides,
         heroSliderSpeedMs: Math.max(2000, Math.min(15000, Number(heroSliderSpeedMs) || 4500)),
+        occasionCards,
         // Also keep primary heroImage synced with first slide
-        heroImage: slides[0]?.image || '/images/hero_slide_1.jpg',
+        heroImage: slides[0]?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg',
         heroSubtext: slides[0]?.subtext || ''
       });
       onRefresh();
@@ -423,6 +527,19 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
           >
             <ImageIcon className="w-4 h-4 text-[#C5A059]" />
             <span>Hero Slider Posters ({slides.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('occasions')}
+            className={`px-4 py-2 rounded-lg transition-all flex items-center space-x-2 ${
+              activeTab === 'occasions'
+                ? 'bg-[#141414] text-white shadow-sm'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <Sparkles className="w-4 h-4 text-[#C5A059]" />
+            <span>Shop by Occasion ({occasionCards.length})</span>
           </button>
 
           <button
@@ -1564,6 +1681,155 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
             </button>
           </div>
 
+        </form>
+      )}
+
+      {/* SHOP BY OCCASION TAB */}
+      {activeTab === 'occasions' && (
+        <form onSubmit={handleSaveAll} className="space-y-5">
+          <div className="bg-white p-6 rounded-2xl border border-[#E6DFC5] shadow-sm space-y-4">
+            <div className="border-b border-[#E6DFC5] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 className="font-bold text-lg text-stone-900">
+                  Shop by Occasion Cards (Festive, Daily, Office, Party)
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Upload custom images, tags, and category filters for the 4 "Shop by Occasion" cards on the homepage.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOccasionCards(DEFAULT_OCCASION_CARDS)}
+                className="px-3 py-1.5 rounded-lg border border-[#E6DFC5] text-xs font-bold text-stone-600 hover:bg-[#FAF7F2]"
+              >
+                Reset to Product Defaults
+              </button>
+            </div>
+
+            {occasionMsg && (
+              <div
+                className={`p-3 rounded-xl text-xs font-bold ${
+                  occasionMsg.type === 'success'
+                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'bg-rose-50 text-rose-800 border border-rose-200'
+                }`}
+              >
+                {occasionMsg.text}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {occasionCards.map((card, idx) => (
+                <div
+                  key={card.id || idx}
+                  className="p-4 rounded-2xl border border-[#E6DFC5] bg-[#FAF7F2]/60 space-y-3"
+                >
+                  <div className="flex items-start gap-4">
+                    {/* 3:4 Image Preview */}
+                    <div className="w-24 aspect-[3/4] rounded-xl overflow-hidden bg-stone-200 border border-[#E6DFC5] shrink-0 flex items-center justify-center">
+                      {card.image ? (
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      ) : (
+                        <span className="text-[10px] text-stone-500 text-center px-2 font-semibold">
+                          Auto Product Image
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex-1 min-w-0 space-y-2 text-xs">
+                      <div>
+                        <label className="block font-bold text-stone-700 mb-1">Card Title</label>
+                        <input
+                          type="text"
+                          value={card.title}
+                          onChange={(e) =>
+                            setOccasionCards((prev) =>
+                              prev.map((c, i) => (i === idx ? { ...c, title: e.target.value } : c))
+                            )
+                          }
+                          className="w-full p-2 bg-white border border-[#E6DFC5] rounded-lg font-semibold"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-stone-700 mb-1">Top Badge Tag</label>
+                        <input
+                          type="text"
+                          value={card.tag}
+                          onChange={(e) =>
+                            setOccasionCards((prev) =>
+                              prev.map((c, i) => (i === idx ? { ...c, tag: e.target.value } : c))
+                            )
+                          }
+                          className="w-full p-2 bg-white border border-[#E6DFC5] rounded-lg"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-stone-700 mb-1">
+                          Target Category Filter
+                        </label>
+                        <input
+                          type="text"
+                          value={card.query}
+                          onChange={(e) =>
+                            setOccasionCards((prev) =>
+                              prev.map((c, i) => (i === idx ? { ...c, query: e.target.value } : c))
+                            )
+                          }
+                          className="w-full p-2 bg-white border border-[#E6DFC5] rounded-lg"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Upload / Image URL */}
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs pt-1">
+                    <label className="cursor-pointer px-3.5 py-2 rounded-xl bg-[#141414] hover:bg-[#C5A059] text-white hover:text-stone-950 font-bold text-center transition-colors shrink-0">
+                      {uploadingOccasionIdx === idx ? 'Uploading...' : 'Upload Image'}
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="hidden"
+                        disabled={uploadingOccasionIdx === idx}
+                        onChange={(e) => handleOccasionImageUpload(idx, e.target.files?.[0])}
+                      />
+                    </label>
+                    <input
+                      type="text"
+                      value={card.image}
+                      onChange={(e) =>
+                        setOccasionCards((prev) =>
+                          prev.map((c, i) => (i === idx ? { ...c, image: e.target.value } : c))
+                        )
+                      }
+                      placeholder="Or paste /images/... URL (leave blank for auto)"
+                      className="flex-1 p-2 bg-white border border-[#E6DFC5] rounded-lg text-xs"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-2xl border border-[#E6DFC5] shadow-sm flex items-center justify-between">
+            <div className="flex items-center space-x-2 text-xs text-stone-500">
+              <Sparkles className="w-4 h-4 text-[#C5A059]" />
+              <span>Saves to backend /api/settings and updates homepage immediately.</span>
+            </div>
+            <button
+              type="submit"
+              disabled={saving}
+              className="bg-[#141414] hover:bg-[#C5A059] text-white hover:text-stone-950 px-8 py-3 rounded-xl font-bold uppercase tracking-wider text-xs transition-colors shadow-md flex items-center space-x-2 disabled:opacity-50"
+            >
+              <Save className="w-4 h-4" />
+              <span>{saving ? 'Saving...' : 'Save Shop by Occasion Live'}</span>
+            </button>
+          </div>
         </form>
       )}
 

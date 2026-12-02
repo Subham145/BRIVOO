@@ -118,9 +118,9 @@ export const AdminFashionRampCMS: React.FC<AdminFashionRampCMSProps> = ({
       productId: sampleProduct?.id,
       title: sampleProduct?.title || 'Handcrafted Luxury Kurti',
       subtitle: 'New Runway Silhouettes',
-      productImage: sampleProduct?.image || '/images/hero.png',
-      cutoutImage: '/images/cutout_teal_kurti.png',
-      fallbackImage: sampleProduct?.image || '/images/hero.png',
+      productImage: sampleProduct?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg',
+      cutoutImage: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212764/brivoo/assets/cutout_teal_kurti.png',
+      fallbackImage: sampleProduct?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg',
       renderMode: 'cutout',
       price: sampleProduct?.price || 322,
       originalPrice: sampleProduct?.originalPrice || 799,
@@ -531,7 +531,7 @@ export const AdminFashionRampCMS: React.FC<AdminFashionRampCMSProps> = ({
                       }}
                     >
                       <img
-                        src={slide.cutoutImage || slide.fallbackImage || slide.productImage || '/images/hero.png'}
+                        src={slide.cutoutImage || slide.fallbackImage || slide.productImage || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg'}
                         alt={slide.title}
                         className="w-full h-full object-contain object-bottom"
                       />

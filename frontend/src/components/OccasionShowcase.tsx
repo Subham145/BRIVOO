@@ -1,57 +1,70 @@
 import React from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { Product } from '../types';
+import { ArrowRight } from 'lucide-react';
+import { OccasionCardConfig, Product } from '../types';
 
 interface OccasionShowcaseProps {
   products?: Product[];
+  occasionCards?: OccasionCardConfig[];
   onSelectOccasion: (occasion: string) => void;
 }
 
 export const OccasionShowcase: React.FC<OccasionShowcaseProps> = React.memo(({ 
-  products = [], 
+  products = [],
+  occasionCards,
   onSelectOccasion 
 }) => {
-  // If there are no products in the catalog yet, do not render static mock images
-  if (!products || products.length === 0) {
+  // If there are no products and no custom occasion cards yet, do not render static mock images
+  if ((!products || products.length === 0) && (!occasionCards || occasionCards.length === 0)) {
     return null;
   }
 
-  // Dynamically group products into occasion edits
+  // Dynamically group products into occasion edits as fallback
   const festiveProduct = products.find(p => p.category?.toLowerCase().includes('kurta') || p.tag === 'FESTIVE') || products[0];
   const dailyProduct = products.find(p => p.category?.toLowerCase().includes('top') || p.category?.toLowerCase().includes('kurti')) || products[1] || products[0];
   const officeProduct = products.find(p => p.category?.toLowerCase().includes('coord') || p.category?.toLowerCase().includes('bottom')) || products[2] || products[0];
   const partyProduct = products.find(p => p.category?.toLowerCase().includes('long') || p.category?.toLowerCase().includes('dress')) || products[3] || products[0];
 
-  const occasions = [
+  const defaultOccasions = [
     {
       title: "Festive Wear",
       subtitle: "Vibrant embroidery & celebratory silks",
-      image: festiveProduct?.image || '/images/brivoo_logo.png',
+      image: festiveProduct?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg',
       tag: "Diwali Special",
       query: festiveProduct?.category || "Women’s Kurta Sets"
     },
     {
       title: "Daily Wear",
       subtitle: "Breathable cottons & effortless style",
-      image: dailyProduct?.image || '/images/brivoo_logo.png',
+      image: dailyProduct?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg',
       tag: "All-Day Comfort",
       query: dailyProduct?.category || "Women’s Tops"
     },
     {
       title: "Office Wear",
       subtitle: "Sophisticated solids & sleek silhouettes",
-      image: officeProduct?.image || '/images/brivoo_logo.png',
+      image: officeProduct?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg',
       tag: "Professional Chic",
       query: officeProduct?.category || "Co-Ord Sets"
     },
     {
       title: "Party Wear",
       subtitle: "Statement outfits & glamorous cuts",
-      image: partyProduct?.image || '/images/brivoo_logo.png',
+      image: partyProduct?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg',
       tag: "Evening Glow",
       query: partyProduct?.category || "Women’s Long Kurtas"
     }
   ];
+
+  const occasions =
+    occasionCards && occasionCards.length > 0
+      ? occasionCards.map((card, idx) => ({
+          title: card.title || defaultOccasions[idx]?.title || 'Collection',
+          subtitle: card.subtitle || defaultOccasions[idx]?.subtitle || '',
+          image: card.image || defaultOccasions[idx]?.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg',
+          tag: card.tag || defaultOccasions[idx]?.tag || 'Featured',
+          query: card.query || defaultOccasions[idx]?.query || 'All',
+        }))
+      : defaultOccasions;
 
   return (
     <section className="py-10 sm:py-14 bg-white border-y border-[#E9DED5]">

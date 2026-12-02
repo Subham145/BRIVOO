@@ -70,7 +70,7 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = React.memo(({
                         loading="lazy"
                         className="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-500"
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                          (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                         }}
                       />
                     ) : (

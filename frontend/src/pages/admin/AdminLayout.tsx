@@ -72,6 +72,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       items: [
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, badge: null },
         { id: 'fashion_ramp_slider', label: 'Fashion Ramp CMS', icon: Sparkles, badge: 'Runway', badgeColor: 'bg-[#78152C]' },
+        { id: 'occasions', label: 'Shop by Occasion', icon: Sparkles, badge: '4 Cards', badgeColor: 'bg-amber-600' },
         { id: 'live_visitors', label: 'Live Telemetry', icon: Radio, badge: 'Live', badgeColor: 'bg-emerald-500' },
         { id: 'orders', label: 'Orders Pipeline', icon: ShoppingBag, badge: pendingOrdersCount || null, badgeColor: 'bg-amber-500' },
         { id: 'tracking', label: 'Live Tracking', icon: Truck, badge: inTransitCount || null, badgeColor: 'bg-[#781C35]' }

@@ -59,7 +59,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     if (Array.isArray(product.images) && product.images.length > 0) {
       return product.images.filter(Boolean);
     }
-    return product.image ? [product.image] : ['/images/brivoo_logo.png'];
+    return product.image ? [product.image] : ['https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg'];
   }, [product.id, product.images, product.image]);
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -216,7 +216,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                           alt="" 
                           className="w-full h-full object-cover object-top"
                           onError={e => {
-                            (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                            (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                           }}
                         />
                       </button>

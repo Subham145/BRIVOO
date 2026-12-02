@@ -258,6 +258,15 @@ export interface HeroSlide {
   garmentPriceLabel?: string;
 }
 
+export interface OccasionCardConfig {
+  id: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+  image: string;
+  query: string;
+}
+
 export interface SiteSettings {
   announcement: string;
   freeShippingThreshold: number;
@@ -266,6 +275,7 @@ export interface SiteSettings {
   heroImage: string;
   heroSlides?: HeroSlide[];
   heroSliderSpeedMs?: number;
+  occasionCards?: OccasionCardConfig[];
   storeEmail?: string;
   storePhone?: string;
   currency?: string;

@@ -692,11 +692,17 @@ export function App() {
             />
           )}
 
-          {(adminTab === 'settings' || adminTab === 'pricing') && (
+          {(adminTab === 'settings' || adminTab === 'pricing' || adminTab === 'occasions') && (
             <AdminSettings
               settings={settings!}
               onRefresh={fetchAllData}
-              initialTab={adminTab === 'pricing' ? 'pricing' : undefined}
+              initialTab={
+                adminTab === 'pricing'
+                  ? 'pricing'
+                  : adminTab === 'occasions'
+                  ? 'occasions'
+                  : undefined
+              }
             />
           )}
         </AdminLayout>
@@ -780,6 +786,7 @@ export function App() {
 
             <OccasionShowcase
               products={products}
+              occasionCards={settings?.occasionCards}
               onSelectOccasion={(occCategory) => {
                 setSelectedCategoryFilter(occCategory);
                 setActiveTab('shop-all');

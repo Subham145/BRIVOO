@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="cursor-pointer group flex items-center gap-2.5 select-none pl-0.5 sm:pl-1"
           >
             <img 
-              src="/images/brivoo_logo.png" 
+              src="https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg" 
               alt="BRIVOO" 
               className="w-9 h-9 xs:w-10 xs:h-10 sm:w-11 sm:h-11 rounded-full object-contain bg-white p-0.5 border border-[#C5A064]/40 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
             />
@@ -617,7 +617,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="cursor-pointer flex items-center gap-2.5 select-none"
                 >
                   <img 
-                    src="/images/brivoo_logo.png" 
+                    src="https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg" 
                     alt="BRIVOO" 
                     className="w-9 h-9 rounded-full object-contain bg-white p-0.5 border border-[#C5A064]/40 shadow-xs shrink-0" 
                   />

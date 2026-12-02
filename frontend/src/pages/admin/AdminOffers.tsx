@@ -52,7 +52,7 @@ export const AdminOffers: React.FC<AdminOffersProps> = ({ offers, onRefresh }) =
     description: '',
     validUntil: '2026-11-30',
     category: 'All',
-    bannerImage: '/images/hero_slide_1.jpg',
+    bannerImage: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg',
     tagColor: 'gold',
     featured: true,
     active: true,
@@ -68,12 +68,12 @@ export const AdminOffers: React.FC<AdminOffersProps> = ({ offers, onRefresh }) =
   );
 
   const imagePresets = [
-    { label: 'Summer Atelier (Hero 1)', url: '/images/hero_slide_1.jpg' },
-    { label: 'Mediterranean Dusk (Hero 2)', url: '/images/hero_slide_2.jpg' },
-    { label: 'Architectural Linen (Hero 3)', url: '/images/hero_slide_3.jpg' },
-    { label: 'Linen Resort Shirt', url: '/images/linen_resort_shirt.png' },
-    { label: 'Tailored Vest', url: '/images/tailored_vest.png' },
-    { label: 'Textured Knit Polo', url: '/images/textured_knit_polo.png' }
+    { label: 'Summer Atelier (Hero 1)', url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg' },
+    { label: 'Mediterranean Dusk (Hero 2)', url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212744/brivoo/assets/hero_slide_2.jpg' },
+    { label: 'Architectural Linen (Hero 3)', url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212723/brivoo/assets/hero_slide_3.jpg' },
+    { label: 'Linen Resort Shirt', url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212738/brivoo/assets/linen_resort_shirt.jpg' },
+    { label: 'Tailored Vest', url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212753/brivoo/assets/tailored_vest.jpg' },
+    { label: 'Textured Knit Polo', url: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212744/brivoo/assets/textured_knit_polo.jpg' }
   ];
 
   const handleOpenAdd = () => {
@@ -89,7 +89,7 @@ export const AdminOffers: React.FC<AdminOffersProps> = ({ offers, onRefresh }) =
       description: 'Exclusive seasonal discount on master-crafted luxury apparel.',
       validUntil: '2026-11-30',
       category: 'All',
-      bannerImage: '/images/hero_slide_1.jpg',
+      bannerImage: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg',
       tagColor: 'gold',
       featured: true,
       active: true,
@@ -374,11 +374,11 @@ export const AdminOffers: React.FC<AdminOffersProps> = ({ offers, onRefresh }) =
                   {/* Banner Image Preview Header */}
                   <div className="h-44 relative overflow-hidden bg-stone-900">
                     <img 
-                      src={offer.bannerImage || '/images/hero_slide_1.jpg'} 
+                      src={offer.bannerImage || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg'} 
                       alt={offer.title} 
                       className="w-full h-full object-cover opacity-80 transition-transform duration-700 hover:scale-105"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/images/hero.png';
+                        (e.target as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg';
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/30" />

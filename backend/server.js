@@ -9,6 +9,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { v2 as cloudinary } from 'cloudinary';
 import { readData, writeData } from './db.js';
 import { shiprocket } from './shiprocketService.js';
 import { sendOrderConfirmationEmail } from './emailService.js';
@@ -27,6 +28,37 @@ const app = express();
 app.set('trust proxy', 'loopback');
 const PORT = process.env.PORT || 5005;
 const HOST = process.env.HOST || '0.0.0.0';
+
+const isCloudinaryConfigured = Boolean(
+  process.env.CLOUDINARY_CLOUD_NAME &&
+  process.env.CLOUDINARY_API_KEY &&
+  process.env.CLOUDINARY_API_SECRET
+);
+
+if (isCloudinaryConfigured) {
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+    secure: true,
+  });
+  console.log(`[Cloudinary] Configured for cloud: ${process.env.CLOUDINARY_CLOUD_NAME}`);
+}
+
+async function uploadImageToCloudinary(dataUri, folder = 'products') {
+  if (!isCloudinaryConfigured) return null;
+  const result = await cloudinary.uploader.upload(dataUri, {
+    folder: `brivoo/${folder}`,
+    resource_type: 'image',
+    use_filename: false,
+    unique_filename: true,
+  });
+  // Inject f_auto,q_auto for instant WebP/AVIF delivery
+  if (result?.secure_url && result.secure_url.includes('/upload/')) {
+    return result.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
+  }
+  return result?.secure_url || null;
+}
 
 // ----------------------------------------------------
 // SECURITY MIDDLEWARE & HEADERS
@@ -705,7 +737,7 @@ app.get('/api/auth/me', authenticateToken, (req, res) => {
 
 
 // Admin-only product image upload. Accepts JPG, PNG and WebP up to 5 MB.
-app.post('/api/products/upload-image', authenticateToken, requireAdmin, (req, res) => {
+app.post('/api/products/upload-image', authenticateToken, requireAdmin, async (req, res) => {
   const MAX_BYTES = 5 * 1024 * 1024;
   const allowed = {
     'image/jpeg': {
@@ -730,7 +762,7 @@ app.post('/api/products/upload-image', authenticateToken, requireAdmin, (req, re
     const imagesDir = path.join(__dirname, 'public', 'images');
     fs.mkdirSync(imagesDir, { recursive: true });
 
-    const processSingleImage = (imageData) => {
+    const processSingleImage = async (imageData) => {
       if (typeof imageData !== 'string') return null;
       const match = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/.exec(imageData);
       if (!match) return null;
@@ -746,6 +778,16 @@ app.post('/api/products/upload-image', authenticateToken, requireAdmin, (req, re
       ) {
         return null;
       }
+
+      if (isCloudinaryConfigured) {
+        try {
+          const cloudUrl = await uploadImageToCloudinary(imageData, 'storefront');
+          if (cloudUrl) return cloudUrl;
+        } catch (cloudErr) {
+          console.error('[Cloudinary] Product upload fallback to local:', cloudErr?.message || cloudErr);
+        }
+      }
+
       const filename = `product-${randomUUID()}.${fileInfo.ext}`;
       const destination = path.join(imagesDir, filename);
       fs.writeFileSync(destination, buffer, { flag: 'wx', mode: 0o644 });
@@ -756,7 +798,7 @@ app.post('/api/products/upload-image', authenticateToken, requireAdmin, (req, re
     if (Array.isArray(req.body?.images)) {
       const uploadedUrls = [];
       for (const item of req.body.images) {
-        const url = processSingleImage(item);
+        const url = await processSingleImage(item);
         if (url) uploadedUrls.push(url);
       }
       if (uploadedUrls.length === 0) {
@@ -780,7 +822,7 @@ app.post('/api/products/upload-image', authenticateToken, requireAdmin, (req, re
       });
     }
 
-    const uploadedUrl = processSingleImage(imageData);
+    const uploadedUrl = await processSingleImage(imageData);
     if (!uploadedUrl) {
       return res.status(400).json({
         success: false,
@@ -810,8 +852,25 @@ app.post('/api/products/upload-image', authenticateToken, requireAdmin, (req, re
   }
 });
 
-// Static images directory with browser caching
+// Load Cloudinary migration map for instant CDN redirects of /images/*
+const cloudinaryMapPath = path.join(__dirname, 'data', 'cloudinary-map.json');
+let cloudinaryImageMap = {};
+try {
+  if (fs.existsSync(cloudinaryMapPath)) {
+    cloudinaryImageMap = JSON.parse(fs.readFileSync(cloudinaryMapPath, 'utf8'));
+    console.log(`[Cloudinary] Loaded ${Object.keys(cloudinaryImageMap).length} CDN image mappings.`);
+  }
+} catch (err) {
+  console.warn('[Cloudinary] Could not load cloudinary-map.json:', err?.message || err);
+}
+
+// Static images directory with Cloudinary CDN redirect & browser caching
 app.use('/images', (req, res, next) => {
+  const lookupKey = `/images${req.path}`;
+  if (isCloudinaryConfigured && cloudinaryImageMap[lookupKey]) {
+    res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=604800');
+    return res.redirect(302, cloudinaryImageMap[lookupKey]);
+  }
   const filename = path.basename(req.path);
   if (/^[a-zA-Z0-9_.-]+\.(webp|jpg|jpeg|png|svg|avif|ico)$/i.test(filename)) {
     res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=604800');
@@ -3534,7 +3593,7 @@ app.post('/api/fashion-ramp-slider/revert', authenticateToken, requireAdmin, (re
 });
 
 // Admin endpoint: upload cutout or model image preserving transparency
-app.post('/api/fashion-ramp-slider/upload-image', authenticateToken, requireAdmin, (req, res) => {
+app.post('/api/fashion-ramp-slider/upload-image', authenticateToken, requireAdmin, async (req, res) => {
   const MAX_BYTES = 10 * 1024 * 1024;
   const allowed = {
     'image/png': {
@@ -3574,6 +3633,17 @@ app.post('/api/fashion-ramp-slider/upload-image', authenticateToken, requireAdmi
     const buffer = Buffer.from(match[2], 'base64');
     if (!buffer.length || buffer.length > MAX_BYTES || !fileInfo.signature(buffer)) {
       return res.status(400).json({ success: false, message: 'Corrupt or oversized image file' });
+    }
+
+    if (isCloudinaryConfigured) {
+      try {
+        const cloudUrl = await uploadImageToCloudinary(image, 'fashion-ramp');
+        if (cloudUrl) {
+          return res.json({ success: true, url: cloudUrl, message: 'Image uploaded to Cloudinary successfully' });
+        }
+      } catch (cloudErr) {
+        console.error('[Cloudinary] Ramp upload fallback to local:', cloudErr?.message || cloudErr);
+      }
     }
 
     const imagesDir = path.join(__dirname, 'public', 'images');

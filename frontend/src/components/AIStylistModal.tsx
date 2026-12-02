@@ -79,12 +79,12 @@ export const AIStylistModal: React.FC<AIStylistModalProps> = ({
   const [selectedSize, setSelectedSize] = useState<string>('M');
 
   // User input image & synthesized image
-  const [userImage, setUserImage] = useState<string>('/images/tryon_shirt_man.jpg');
+  const [userImage, setUserImage] = useState<string>('https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212743/brivoo/assets/tryon_shirt_man.jpg');
   const [userImageName, setUserImageName] = useState<string>('Sartorial Model');
   const [isUserCustomPhoto, setIsUserCustomPhoto] = useState<boolean>(false);
   
   // Synthesized AI Generated Result Image
-  const [generatedImage, setGeneratedImage] = useState<string>('/images/tryon_shirt_man.jpg');
+  const [generatedImage, setGeneratedImage] = useState<string>('https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212743/brivoo/assets/tryon_shirt_man.jpg');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [generationStep, setGenerationStep] = useState<string>('');
   const [generationProgress, setGenerationProgress] = useState<number>(0);
@@ -115,48 +115,48 @@ export const AIStylistModal: React.FC<AIStylistModalProps> = ({
       id: 'model-1',
       name: 'Athletic Male (6ft)',
       label: 'Men • Athletic',
-      preview: '/images/tryon_shirt_man.jpg',
+      preview: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212743/brivoo/assets/tryon_shirt_man.jpg',
       gender: 'Men'
     },
     {
       id: 'model-2',
       name: 'Tailored Gentleman',
       label: 'Men • Classic',
-      preview: '/images/tryon_vest_man.jpg',
+      preview: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212726/brivoo/assets/tryon_vest_man.jpg',
       gender: 'Men'
     },
     {
       id: 'model-3',
       name: 'Riviera Chic Female',
       label: 'Women • Chic',
-      preview: '/images/tryon_riviera_woman.jpg',
+      preview: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212724/brivoo/assets/tryon_riviera_woman.jpg',
       gender: 'Women'
     },
     {
       id: 'model-4',
       name: 'Linen Trousers Fit',
       label: 'Men • Trousers',
-      preview: '/images/tryon_trouser_man.jpg',
+      preview: 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/tryon_trouser_man.jpg',
       gender: 'Men'
     }
   ];
 
   // Helper to determine base garment look
   const getGarmentBaseImage = (product: Product | null): string => {
-    if (!product) return '/images/tryon_shirt_man.jpg';
+    if (!product) return 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212743/brivoo/assets/tryon_shirt_man.jpg';
     const title = (product.title || '').toLowerCase();
     const cat = (product.category || '').toLowerCase();
 
     if (product.gender === 'Women' || title.includes('dress') || title.includes('woman') || cat.includes('dress')) {
-      return '/images/tryon_riviera_woman.jpg';
+      return 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212724/brivoo/assets/tryon_riviera_woman.jpg';
     }
     if (title.includes('trouser') || cat.includes('trouser') || title.includes('pant')) {
-      return '/images/tryon_trouser_man.jpg';
+      return 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/tryon_trouser_man.jpg';
     }
     if (title.includes('vest') || title.includes('waistcoat') || cat.includes('vest')) {
-      return '/images/tryon_vest_man.jpg';
+      return 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212726/brivoo/assets/tryon_vest_man.jpg';
     }
-    return '/images/tryon_shirt_man.jpg';
+    return 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212743/brivoo/assets/tryon_shirt_man.jpg';
   };
 
   // Sync initialProduct if passed

@@ -329,7 +329,7 @@ export const AdminAbandonedCarts: React.FC = () => {
                             {(cart.items || []).slice(0, 3).map((it, i) => (
                               <img
                                 key={i}
-                                src={it.image || '/images/hero.png'}
+                                src={it.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg'}
                                 alt={it.title}
                                 className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover bg-gray-100"
                               />
@@ -454,7 +454,7 @@ export const AdminAbandonedCarts: React.FC = () => {
                   {(selectedCart.items || []).map((it, idx) => (
                     <div key={idx} className="p-3 flex items-center justify-between bg-white">
                       <div className="flex items-center gap-3">
-                        <img src={it.image || '/images/hero.png'} alt={it.title} className="w-10 h-10 rounded-lg object-cover bg-gray-100" />
+                        <img src={it.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg'} alt={it.title} className="w-10 h-10 rounded-lg object-cover bg-gray-100" />
                         <div>
                           <p className="font-bold text-gray-900">{it.title}</p>
                           <p className="text-[11px] text-gray-500">Qty: {it.quantity} {it.selectedSize ? `• Size: ${it.selectedSize}` : ''}</p>

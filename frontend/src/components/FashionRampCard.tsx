@@ -33,8 +33,8 @@ export const FashionRampCard: React.FC<FashionRampCardProps> = React.memo(({
       price: slide?.price ?? 322,
       originalPrice: slide?.originalPrice ?? 799,
       tag: slide?.tag || 'HAUTE ATELIER',
-      image: slide?.fallbackImage || slide?.productImage || slide?.cutoutImage || '/images/hero.png',
-      images: [slide?.fallbackImage || slide?.productImage || slide?.cutoutImage || '/images/hero.png'],
+      image: slide?.fallbackImage || slide?.productImage || slide?.cutoutImage || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg',
+      images: [slide?.fallbackImage || slide?.productImage || slide?.cutoutImage || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg'],
       colors: [],
       sizes: ['S', 'M', 'L', 'XL'],
       stock: 25,
@@ -53,7 +53,7 @@ export const FashionRampCard: React.FC<FashionRampCardProps> = React.memo(({
 
   const displayImage = isCutout 
     ? (slide?.cutoutImage || product.image) 
-    : (slide?.productImage || slide?.fallbackImage || product.image || '/images/hero.png');
+    : (slide?.productImage || slide?.fallbackImage || product.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg');
 
   // Positioning adjustments from slide settings
   const offsetX = isMobile ? (slide?.mobileX || 0) : (slide?.desktopX || 0);
@@ -122,7 +122,7 @@ export const FashionRampCard: React.FC<FashionRampCardProps> = React.memo(({
               }}
               onError={(e) => {
                 // Fallback gracefully to product image
-                (e.currentTarget as HTMLImageElement).src = product.image || '/images/hero.png';
+                (e.currentTarget as HTMLImageElement).src = product.image || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg';
               }}
             />
           </div>
@@ -198,7 +198,7 @@ export const FashionRampCard: React.FC<FashionRampCardProps> = React.memo(({
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
             onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = '/images/hero.png';
+              (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg';
             }}
           />
 

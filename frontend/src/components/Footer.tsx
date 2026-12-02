@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3 cursor-pointer select-none" onClick={() => navTo('home')}>
               <img 
-                src="/images/brivoo_logo.png" 
+                src="https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg" 
                 alt="BRIVOO" 
                 className="w-11 h-11 rounded-full object-contain bg-white p-0.5 border border-[#D6A63A]/50 shadow-md shrink-0" 
               />

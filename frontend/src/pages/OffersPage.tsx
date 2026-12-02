@@ -222,11 +222,11 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                     {/* Visual Banner Header */}
                     <div className="h-56 relative overflow-hidden bg-stone-900">
                       <img
-                        src={offer.bannerImage || '/images/hero_slide_1.jpg'}
+                        src={offer.bannerImage || 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212745/brivoo/assets/hero_slide_1.jpg'}
                         alt={offer.title}
                         className="w-full h-full object-cover opacity-85 transition-transform duration-700 hover:scale-105"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/images/hero.png';
+                          (e.target as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212740/brivoo/assets/hero.jpg';
                         }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-black/30" />

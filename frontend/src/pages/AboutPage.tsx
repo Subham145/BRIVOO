@@ -81,7 +81,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onShopMen, onShopWomen, on
             <div className="md:col-span-5">
               <div className="relative rounded-3xl overflow-hidden aspect-[3/4] bg-[#F2E5D8] shadow-luxury border-4 border-white">
                 <img
-                  src="/images/brivoo_logo.png"
+                  src="https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg"
                   alt="BRIVOO Haute Atelier"
                   className="w-full h-full object-contain p-8 bg-[#FFFDF9] hover:scale-105 transition-transform duration-700"
                 />

@@ -401,7 +401,7 @@ export const AdminCategories: React.FC<AdminCategoriesProps> = ({ categories, on
                           alt="Category Preview"
                           className="w-full h-full rounded-full object-cover object-top"
                           onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                            (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                           }}
                         />
                       ) : (
@@ -606,7 +606,7 @@ export const AdminCategories: React.FC<AdminCategoriesProps> = ({ categories, on
                               alt={cat.name}
                               className="w-full h-full rounded-full object-cover object-top"
                               onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                                (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                               }}
                             />
                           ) : (
@@ -715,7 +715,7 @@ export const AdminCategories: React.FC<AdminCategoriesProps> = ({ categories, on
                           alt={selectedCategory.name}
                           className="w-full h-full rounded-full object-cover object-top"
                           onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                            (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                           }}
                         />
                       ) : (
@@ -877,7 +877,7 @@ export const AdminCategories: React.FC<AdminCategoriesProps> = ({ categories, on
                           alt={cat.name}
                           className="w-full h-full rounded-full object-cover object-top"
                           onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                            (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                           }}
                         />
                       ) : (

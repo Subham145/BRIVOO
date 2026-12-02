@@ -83,13 +83,13 @@ export const WomenCollectionPage: React.FC<WomenCollectionPageProps> = ({
                         loading="lazy"
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = '/images/brivoo_logo.png';
+                          (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg';
                         }}
                       />
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center p-4 text-[#781C35]">
                         <img 
-                          src="/images/brivoo_logo.png" 
+                          src="https://res.cloudinary.com/xj8uhkhu/image/upload/f_auto,q_auto/v1796212720/brivoo/assets/brivoo_logo.jpg" 
                           alt="BRIVOO" 
                           className="w-16 h-16 object-contain opacity-60 mb-2" 
                         />
